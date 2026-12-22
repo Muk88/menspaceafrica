@@ -1,0 +1,62 @@
+{
+  "site": {
+    "name": "Men Space Africa",
+    "tagline": "Empowering Boys. Strengthening Families. Building Africa.",
+    "heroEyebrow": "Pan-African non-profit",
+    "heroTitle": "Every boy deserves a space to grow into a good man.",
+    "heroText": "Men Space Africa empowers, protects, mentors and advocates for the African boy child, fostering positive masculinity and standing alongside women's empowerment and gender equality.",
+    "heroImage": "/images/man-smile.webp",
+    "whoWeAre": [
+      "Men Space Africa is a pan-African non-profit organization dedicated to empowering, protecting, mentoring, and advocating for the African boy child, while fostering positive masculinity and actively supporting efforts that advance women's empowerment and gender equality.",
+      "We exist because the conversation around gender equity in Africa has too often left boys and young men out of the picture. We were formed to close that gap, not by competing with the work being done for girls and women, but by standing alongside it. We believe the two movements are stronger together than apart."
+    ],
+    "whyItMatters": "Across Africa, many boys grow up without consistent mentorship, without safe spaces to talk about mental health, and without positive models of masculinity to look up to. Left unaddressed, this often shows up later as absent fathers, strained relationships, poor mental health outcomes, and cycles of dysfunction that ripple through entire communities. We intervene early, through mentorship, emotional literacy, and leadership training.",
+    "vision": "An Africa where every boy grows into a confident, responsible, emotionally healthy, and purpose-driven man who positively transforms his family, community, and society.",
+    "mission": "To empower, protect, mentor, and advocate for the African boy child while building inclusive partnerships that strengthen families, advance gender equality, and create lasting social impact.",
+    "approach": "We take a community-first approach. Rather than working in isolation, we partner with families, schools, faith communities, local leaders, and government agencies to reach boys where they already are. Our programs blend one-on-one mentorship with group sessions, giving boys both a personal role model and a peer community to lean on.",
+    "partners": "Our work is only possible in partnership. We collaborate with families, schools and educators, community and faith leaders, government agencies, and fellow non-profits and development partners, including organizations focused on women's and girls' empowerment.",
+    "quote": "Together, we are raising empowered boys, strengthening families, and building a more equitable Africa.",
+    "quoteImage": "/images/man-tears.webp",
+    "contact": {
+      "address": "P.O. Box 788-001000, Nairobi, Kenya",
+      "email": "menspaceafrica@gmail.com",
+      "phone": "+254 750 123 418",
+      "social": "@menspaceafrica"
+    }
+  },
+  "values": [
+    { "id": "v1", "title": "Integrity", "text": "We hold ourselves accountable to the communities we serve." },
+    { "id": "v2", "title": "Inclusion", "text": "Every boy and family deserves access to support, regardless of background." },
+    { "id": "v3", "title": "Partnership", "text": "We grow faster and further when we work with, not around, women's empowerment movements." },
+    { "id": "v4", "title": "Compassion", "text": "We lead with empathy in every mentorship and advocacy interaction." },
+    { "id": "v5", "title": "Purpose", "text": "Every program is designed with a clear, measurable outcome for the boys and families we serve." }
+  ],
+  "programs": [
+    { "id": "p1", "icon": "shield", "title": "Boy Child Empowerment & Protection", "text": "Creating safe spaces where boys can grow, express themselves, and be shielded from abuse, neglect, and exploitation." },
+    { "id": "p2", "icon": "heart", "title": "Mental Health & Emotional Well-being", "text": "Normalizing conversations about emotions, stress, and mental health among boys and young men, and connecting them with support when they need it." },
+    { "id": "p3", "icon": "compass", "title": "Mentorship & Leadership Development", "text": "Pairing boys and young men with trained mentors who model responsibility, discipline, and positive leadership." },
+    { "id": "p4", "icon": "book", "title": "Education & Life Skills", "text": "Equipping boys with practical skills, from financial literacy to conflict resolution, that prepare them for adult life." },
+    { "id": "p5", "icon": "users", "title": "Positive Masculinity & Responsible Fatherhood", "text": "Redefining what it means to \"be a man\" around respect, accountability, and presence rather than dominance or silence." },
+    { "id": "p6", "icon": "handshake", "title": "Gender Partnership & Women's Empowerment", "text": "Working hand in hand with women-led and gender-equality organizations so that progress for boys and progress for women reinforce each other." },
+    { "id": "p7", "icon": "megaphone", "title": "Community Advocacy & Social Impact", "text": "Engaging local leaders, policymakers, and development partners to place boys' and men's well-being firmly on the community development agenda." }
+  ],
+  "support": [
+    { "id": "s1", "title": "Partner with us", "text": "On a mentorship or school-based program.", "topic": "Partnership" },
+    { "id": "s2", "title": "Volunteer", "text": "Become a mentor or facilitator.", "topic": "Volunteering" },
+    { "id": "s3", "title": "Host a gathering", "text": "Sponsor or co-host a Men Space Africa community gathering.", "topic": "Gathering" },
+    { "id": "s4", "title": "Give", "text": "Support our work through donations or in-kind resources.", "topic": "Donation" }
+  ],
+  "stories": [
+    {
+      "id": "st1",
+      "title": "Why a space for men and boys?",
+      "date": "2026-12-01",
+      "image": "/images/man-thinking.webp",
+      "published": true,
+      "excerpt": "The gender-equity conversation in Africa has too often left boys out. Here is why Men Space Africa exists, and why it stands beside women's empowerment, not against it.",
+      "body": "Across Africa, many boys grow up without consistent mentorship, without safe spaces to talk about mental health, and without positive models of masculinity to look up to.\n\nMen Space Africa was formed to close that gap. We do not compete with the work being done for girls and women. We stand alongside it, because the two movements are stronger together than apart.\n\nBy investing in boys and young men today, through mentorship, emotional literacy and leadership training, we hope to raise a generation of men who are present, accountable and supportive partners in the fight for gender equality."
+    }
+  ],
+  "events": [],
+  "team": []
+}

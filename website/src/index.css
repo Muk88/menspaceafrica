@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+
+/*
+ * Brand palette – sampled from the logo (#FF8A57 coral, #484848 charcoal)
+ * and the letterhead (#FF6B35 rules + headings, #F2F2F2 info panel).
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+
+  --color-brand-50: #fff4ee;
+  --color-brand-100: #ffe5d6;
+  --color-brand-200: #ffc9ac;
+  --color-brand-300: #ffa87d;
+  --color-brand-400: #ff8a57;
+  --color-brand-500: #ff6b35;
+  --color-brand-600: #ea5420;
+  --color-brand-700: #c24117;
+  --color-brand-800: #9a3517;
+  --color-brand-900: #7c2f16;
+
+  --color-ink: #262626;
+  --color-charcoal: #484848;
+  --color-stone: #6b6560;
+  --color-cream: #fff9f4;
+  --color-sand: #f6eadf;
+  --color-mist: #f2f2f2;
+
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.4); opacity: 0.9; }
+    100% { transform: scale(2.6); opacity: 0; }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-cream font-sans text-charcoal antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display uppercase tracking-tight text-ink;
+    line-height: 0.98;
+  }
+  ::selection {
+    @apply bg-brand-500 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+}
+
+@layer utilities {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  /* subtle dotted texture used behind sections */
+  .bg-dots {
+    background-image: radial-gradient(rgb(255 107 53 / 0.22) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+  .bg-dots-light {
+    background-image: radial-gradient(rgb(255 255 255 / 0.10) 1.2px, transparent 1.3px);
+    background-size: 22px 22px;
+  }
+  /* organic "blob" mask for photos */
+  .mask-blob {
+    border-radius: 58% 42% 55% 45% / 48% 55% 45% 52%;
+  }
+  .mask-arch {
+    border-radius: 999px 999px 1.5rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
