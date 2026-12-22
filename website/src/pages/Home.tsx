@@ -453,10 +453,7 @@ function Involved() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-mist p-5">
-                <div>
-                  <p className="text-sm font-bold text-brand-600">Social media</p>
-                  <p className="font-medium text-ink">{c.social}</p>
-                </div>
+                <p className="text-sm font-bold text-brand-600">Social media</p>
                 <SocialIcons handle={c.social} />
               </div>
             </Reveal>
