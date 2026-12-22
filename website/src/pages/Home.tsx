@@ -76,9 +76,6 @@ function Hero() {
               fetchPriority="high"
             />
           </div>
-          <div className="absolute bottom-[14%] right-0 animate-float rounded-2xl bg-charcoal p-3.5 px-5 text-white shadow-xl [animation-delay:-3s] sm:right-2">
-            <p className="font-display text-2xl font-semibold uppercase leading-none">Boys · Families · Africa</p>
-          </div>
         </div>
       </div>
     </section>
@@ -245,7 +242,6 @@ function Reach() {
               </Reveal>
             ))}
           </div>
-          <p className="mt-6 text-sm text-stone">Hover over the map to explore the continent.</p>
         </div>
       </div>
     </section>

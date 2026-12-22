@@ -52,8 +52,8 @@ export function AfricaMap({
   }, [])
 
   const fill = {
-    light: { base: '#FFE7DA', hover: '#FFC4A3', stroke: '#FFFFFF' },
-    dark: { base: 'rgba(255,255,255,0.09)', hover: 'rgba(255,138,87,0.55)', stroke: '#262626' },
+    light: { base: '#FFC3A0', hover: '#FF9361', stroke: '#FFFFFF' },
+    dark: { base: 'rgba(255,255,255,0.14)', hover: 'rgba(255,138,87,0.65)', stroke: '#262626' },
     brand: { base: '#FF8A57', hover: '#FFB08A', stroke: '#FF6B35' },
   }[tone]
 
@@ -68,9 +68,9 @@ export function AfricaMap({
               <path
                 key={p.id}
                 d={p.d}
-                fill={isKenya ? '#FF6B35' : isHover ? fill.hover : fill.base}
+                fill={isKenya ? '#EA5420' : isHover ? fill.hover : fill.base}
                 stroke={fill.stroke}
-                strokeWidth={isKenya ? 1.6 : 1.2}
+                strokeWidth={isKenya ? 2 : 1.5}
                 className={interactive ? 'cursor-pointer transition-colors duration-200' : undefined}
                 onMouseEnter={interactive ? () => setHover(p.name) : undefined}
                 onMouseLeave={interactive ? () => setHover(null) : undefined}
