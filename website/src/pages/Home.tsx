@@ -76,15 +76,6 @@ function Hero() {
               fetchPriority="high"
             />
           </div>
-          <div className="absolute left-0 top-[18%] animate-float rounded-2xl bg-white p-3.5 pr-5 shadow-xl shadow-ink/10 sm:left-4">
-            <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-brand-500 text-white"><MapPin size={20} /></span>
-              <div>
-                <p className="font-display text-xl font-semibold uppercase leading-none text-ink">Nairobi, Kenya</p>
-                <p className="text-xs text-stone">Where we call home</p>
-              </div>
-            </div>
-          </div>
           <div className="absolute bottom-[14%] right-0 animate-float rounded-2xl bg-charcoal p-3.5 px-5 text-white shadow-xl [animation-delay:-3s] sm:right-2">
             <p className="font-display text-2xl font-semibold uppercase leading-none">Boys · Families · Africa</p>
           </div>
