@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Share2, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react'
 import { useContent } from '../lib/content'
+import { SocialIcons } from './SocialIcons'
 import { Button, cx } from './ui'
 
 const nav = [
@@ -131,9 +132,9 @@ function Footer() {
             <li className="flex gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brand-400" />{c.address}</li>
             <li><a className="flex gap-3 hover:text-brand-300" href={`tel:${c.phone.replace(/\s/g, '')}`}><Phone size={18} className="shrink-0 text-brand-400" />{c.phone}</a></li>
             <li><a className="flex gap-3 hover:text-brand-300" href={`mailto:${c.email}`}><Mail size={18} className="shrink-0 text-brand-400" />{c.email}</a></li>
-            <li className="flex items-center gap-3">
-              <Share2 size={18} className="shrink-0 text-brand-400" />
-              {c.social} <span className="text-white/40">(all platforms)</span>
+            <li className="pt-1">
+              <p className="mb-2.5 text-white/60">{c.social}</p>
+              <SocialIcons handle={c.social} variant="dark" />
             </li>
           </ul>
         </div>

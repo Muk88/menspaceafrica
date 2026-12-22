@@ -5,6 +5,7 @@ import { useContent } from '../lib/content'
 import { formatDate } from '../lib/api'
 import { AfricaMap } from '../components/AfricaMap'
 import { ContactForm } from '../components/ContactForm'
+import { SocialIcons } from '../components/SocialIcons'
 import { Tubes } from '../components/Tubes'
 import { Button, Eyebrow, Icon, Photo, Reveal, Rich, SectionTitle, cx } from '../components/ui'
 
@@ -451,7 +452,13 @@ function Involved() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-4 text-sm text-stone">Social media: <strong className="text-brand-600">{c.social}</strong> (all platforms)</p>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-mist p-5">
+                <div>
+                  <p className="text-sm font-bold text-brand-600">Social media</p>
+                  <p className="font-medium text-ink">{c.social}</p>
+                </div>
+                <SocialIcons handle={c.social} />
+              </div>
             </Reveal>
           </div>
           <Reveal delay={0.1}>
