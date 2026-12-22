@@ -85,15 +85,16 @@ function Hero() {
 
 function Marquee() {
   const { values } = useContent()
-  const items = values.length ? values.map((v) => v.title) : ['Integrity', 'Inclusion', 'Partnership', 'Compassion', 'Purpose']
+  const base = values.length ? values.map((v) => v.title) : ['Integrity', 'Inclusion', 'Partnership', 'Compassion', 'Purpose']
+  const items = base.some((v) => v.toLowerCase() === 'mentorship') ? base : [...base, 'Mentorship']
   const track = [...items, ...items, ...items, ...items]
   return (
-    <div className="overflow-hidden bg-brand-500 py-3.5 text-white" aria-hidden>
+    <div className="overflow-hidden bg-brand-500 py-3.5 text-black" aria-hidden>
       <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap font-display text-2xl font-semibold uppercase tracking-wider">
         {[...track, ...track].map((t, i) => (
           <span key={i} className="flex items-center gap-10">
             <span>{t}</span>
-            <span className="h-1 w-8 rounded-full bg-white/60" />
+            <span className="h-1 w-8 rounded-full bg-black/40" />
           </span>
         ))}
       </div>
