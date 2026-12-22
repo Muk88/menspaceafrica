@@ -85,6 +85,26 @@ export function Reveal({
   )
 }
 
+/**
+ * Tiny inline markup for CMS text: wrap words in *asterisks* to colour them
+ * in the theme orange, e.g. "We build *men*".
+ */
+export function Rich({ text, accent = 'text-brand-500' }: { text: string; accent?: string }) {
+  return (
+    <>
+      {text.split(/\*(.+?)\*/g).map((part, i) =>
+        i % 2 ? (
+          <span key={i} className={accent}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  )
+}
+
 /* ---------- headings ---------- */
 export function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
   return (

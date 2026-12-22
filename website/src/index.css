@@ -26,7 +26,7 @@
   --color-ink: #262626;
   --color-charcoal: #484848;
   --color-stone: #6b6560;
-  --color-cream: #fff9f4;
+  --color-cream: #ffffff;
   --color-sand: #f6eadf;
   --color-mist: #f2f2f2;
 
@@ -70,15 +70,6 @@
 @layer utilities {
   .container-x {
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
-  }
-  /* subtle dotted texture used behind sections */
-  .bg-dots {
-    background-image: radial-gradient(rgb(255 107 53 / 0.22) 1.2px, transparent 1.3px);
-    background-size: 22px 22px;
-  }
-  .bg-dots-light {
-    background-image: radial-gradient(rgb(255 255 255 / 0.10) 1.2px, transparent 1.3px);
-    background-size: 22px 22px;
   }
   /* organic "blob" mask for photos */
   .mask-blob {

@@ -5,7 +5,8 @@ import { useContent } from '../lib/content'
 import { formatDate } from '../lib/api'
 import { AfricaMap } from '../components/AfricaMap'
 import { ContactForm } from '../components/ContactForm'
-import { Button, Eyebrow, Icon, Photo, Reveal, SectionTitle, cx } from '../components/ui'
+import { Tubes } from '../components/Tubes'
+import { Button, Eyebrow, Icon, Photo, Reveal, Rich, SectionTitle, cx } from '../components/ui'
 
 export default function Home() {
   return (
@@ -30,15 +31,19 @@ export default function Home() {
 function Hero() {
   const { site } = useContent()
   return (
-    <section className="relative overflow-hidden bg-cream pt-24 lg:pt-28">
-      <div aria-hidden className="bg-dots absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+    <section className="relative overflow-hidden bg-white pt-24 lg:pt-28">
+      <Tubes variant="hero" />
       <div className="container-x relative grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="pb-10 pt-6 lg:pb-24">
-          <Reveal>
-            <Eyebrow>{site.heroEyebrow}</Eyebrow>
-          </Reveal>
+          {site.heroEyebrow.trim() && (
+            <Reveal>
+              <Eyebrow>{site.heroEyebrow}</Eyebrow>
+            </Reveal>
+          )}
           <Reveal delay={0.08}>
-            <h1 className="mt-4 text-[3.4rem] font-bold leading-[0.92] sm:text-7xl xl:text-[5.6rem]">{site.heroTitle}</h1>
+            <h1 className={cx('text-[3.4rem] font-bold leading-[0.94] sm:text-7xl xl:text-[5.5rem]', site.heroEyebrow.trim() && 'mt-4')}>
+              <Rich text={site.heroTitle} />
+            </h1>
           </Reveal>
           <Reveal delay={0.16}>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-stone">{site.heroText}</p>
@@ -49,10 +54,10 @@ function Hero() {
             </Button>
             <Button to="/#about" variant="ghost" size="lg">Our story</Button>
           </Reveal>
-          <Reveal delay={0.32} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-display text-xl font-semibold uppercase tracking-wide text-charcoal">
+          <Reveal delay={0.32} className="mt-10 flex flex-wrap gap-x-6 gap-y-2.5 font-display text-xl font-semibold uppercase tracking-wide text-charcoal">
             {['Mentorship', 'Mental health', 'Fatherhood', 'Leadership'].map((t) => (
-              <span key={t} className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-brand-500" /> {t}
+              <span key={t} className="flex items-center gap-2.5">
+                <span className="h-1 w-4 rounded-full bg-brand-500" /> {t}
               </span>
             ))}
           </Reveal>
@@ -90,15 +95,16 @@ function Hero() {
 }
 
 function Marquee() {
-  const { site } = useContent()
-  const items = Array.from({ length: 8 }, () => site.tagline)
+  const { values } = useContent()
+  const items = values.length ? values.map((v) => v.title) : ['Integrity', 'Inclusion', 'Partnership', 'Compassion', 'Purpose']
+  const track = [...items, ...items, ...items, ...items]
   return (
-    <div className="overflow-hidden bg-brand-500 py-3.5 text-white" aria-hidden>
-      <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-2xl font-semibold uppercase tracking-wider">
-        {[...items, ...items].map((t, i) => (
+    <div className="overflow-hidden border-y border-charcoal/10 bg-white py-4" aria-hidden>
+      <div className="flex w-max animate-marquee items-center gap-10 whitespace-nowrap font-display text-2xl font-semibold uppercase tracking-wider">
+        {[...track, ...track].map((t, i) => (
           <span key={i} className="flex items-center gap-10">
-            {t}
-            <img src="/images/logo-mark.png" alt="" className="h-6 w-auto brightness-0 invert" />
+            <span className={i % 2 === 0 ? 'text-ink' : 'text-brand-500'}>{t}</span>
+            <span className="h-1 w-8 rounded-full bg-brand-500/35" />
           </span>
         ))}
       </div>
@@ -110,8 +116,9 @@ function Marquee() {
 function About() {
   const { site } = useContent()
   return (
-    <section id="about" className="relative py-24 lg:py-32">
-      <div className="container-x grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <section id="about" className="relative overflow-hidden bg-white py-24 lg:py-32">
+      <Tubes variant="about" />
+      <div className="container-x relative grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal x={-30} y={0} className="mx-auto w-full max-w-md">
           <Photo src="/images/man-portrait.webp" alt="Portrait of a young African man in an orange polo shirt" shape="arch" className="aspect-[4/5] w-full" position="50% 22%" />
         </Reveal>
@@ -150,8 +157,8 @@ function Why() {
   const gaps = ['No consistent mentorship', 'No safe space to talk about mental health', 'No positive models of masculinity']
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-white lg:py-32">
-      <div aria-hidden className="bg-dots-light absolute inset-0" />
-      <div aria-hidden className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-brand-500/20 blur-[120px]" />
+      <Tubes variant="dark" />
+      <div aria-hidden className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-brand-500/15 blur-[120px]" />
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <Reveal>
@@ -204,7 +211,7 @@ function Work() {
             </Reveal>
           ))}
           <Reveal delay={0.21}>
-            <Link to="/#get-involved" className="group flex h-full min-h-56 flex-col justify-between rounded-3xl bg-brand-500 p-6 text-white transition hover:bg-brand-600">
+            <Link to="/#get-involved" className="group flex h-full min-h-56 flex-col justify-between rounded-3xl bg-ink p-6 text-white transition hover:bg-brand-500">
               <MessageCircleHeart size={36} />
               <div>
                 <h3 className="text-4xl text-white">Walk with us</h3>
@@ -225,22 +232,22 @@ function Work() {
 function Reach() {
   const { site } = useContent()
   return (
-    <section id="reach" className="relative overflow-hidden bg-sand py-24 lg:py-32">
-      <div aria-hidden className="bg-dots absolute inset-0 opacity-60" />
+    <section id="reach" className="relative overflow-hidden border-y border-charcoal/10 bg-white py-24 lg:py-32">
+      <Tubes variant="reach" />
       <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
         <Reveal y={0} x={-30} className="order-2 mx-auto h-[480px] w-full max-w-[460px] sm:h-[600px] lg:order-1 lg:h-[680px]">
           <AfricaMap interactive className="h-full w-full" />
         </Reveal>
         <div className="order-1 lg:order-2">
           <Reveal>
-            <SectionTitle eyebrow="Pan-African in purpose" title={<>Rooted in Nairobi. <span className="text-brand-500">Built for Africa.</span></>}>
+            <SectionTitle eyebrow="Across the continent" title={<>Rooted in Nairobi. <span className="text-brand-500">Built for Africa.</span></>}>
               {site.partners}
             </SectionTitle>
           </Reveal>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
             {['Families', 'Schools & educators', 'Community & faith leaders', 'Government agencies', 'Fellow non-profits', "Women's & girls' empowerment groups"].map((p, i) => (
               <Reveal key={p} delay={i * 0.05}>
-                <div className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-sm">
+                <div className="flex items-center gap-3 rounded-2xl border border-charcoal/10 bg-white px-4 py-3 shadow-sm">
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500 text-xs font-bold text-white">{i + 1}</span>
                   <span className="font-medium text-ink">{p}</span>
                 </div>
@@ -315,7 +322,7 @@ function Stories() {
           {list.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.07}>
               <Link to={`/stories/${s.id}`} className={cx('group overflow-hidden rounded-3xl bg-white shadow-lg shadow-ink/5 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand-500/15', list.length === 1 ? 'grid md:grid-cols-2' : 'block')}>
-                <div className={cx('overflow-hidden bg-brand-100', list.length === 1 ? 'aspect-[16/10] md:aspect-auto md:min-h-80' : 'aspect-[16/10]')}>
+                <div className={cx('overflow-hidden bg-brand-100', list.length === 1 ? 'aspect-[16/10] md:aspect-[4/3] md:max-h-[420px]' : 'aspect-[16/10]')}>
                   {s.image && <img src={s.image} alt="" loading="lazy" className="h-full w-full object-cover object-[50%_25%] transition duration-700 group-hover:scale-105" />}
                 </div>
                 <div className={cx('p-6', list.length === 1 && 'flex flex-col justify-center md:p-10')}>
@@ -341,7 +348,7 @@ function Events() {
   const list = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))
   if (!list.length) return null
   return (
-    <section id="events" className="bg-sand py-20">
+    <section id="events" className="border-t border-charcoal/10 bg-white py-20">
       <div className="container-x">
         <Reveal><SectionTitle eyebrow="Join us" title={<>Upcoming <span className="text-brand-500">events</span></>} /></Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -405,7 +412,7 @@ function Involved() {
   return (
     <>
       <section id="get-involved" className="relative overflow-hidden bg-charcoal py-24 text-white lg:py-32">
-        <div aria-hidden className="bg-dots-light absolute inset-0" />
+        <Tubes variant="dark" inner="#484848" />
         <div className="container-x relative">
           <Reveal>
             <SectionTitle light center eyebrow="How you can support us" title={<>Be part of the <span className="text-brand-400">change</span></>}>
@@ -432,8 +439,9 @@ function Involved() {
         </div>
       </section>
 
-      <section id="contact" className="relative py-24 lg:py-32">
-        <div className="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <section id="contact" className="relative overflow-hidden bg-white py-24 lg:py-32">
+        <Tubes variant="contact" />
+        <div className="container-x relative grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <Reveal>
               <SectionTitle eyebrow="Get in touch" title={<>Let's <span className="text-brand-500">talk</span></>}>

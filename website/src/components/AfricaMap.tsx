@@ -52,7 +52,7 @@ export function AfricaMap({
   }, [])
 
   const fill = {
-    light: { base: '#FFE3D3', hover: '#FFBE9C', stroke: '#FFF9F4' },
+    light: { base: '#FFE7DA', hover: '#FFC4A3', stroke: '#FFFFFF' },
     dark: { base: 'rgba(255,255,255,0.09)', hover: 'rgba(255,138,87,0.55)', stroke: '#262626' },
     brand: { base: '#FF8A57', hover: '#FFB08A', stroke: '#FF6B35' },
   }[tone]

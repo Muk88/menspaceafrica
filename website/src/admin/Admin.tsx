@@ -93,8 +93,8 @@ const siteGroups: { title: string; fields: FieldDef[] }[] = [
   {
     title: 'Homepage hero',
     fields: [
-      { key: 'heroEyebrow', label: 'Small label above headline' },
-      { key: 'heroTitle', label: 'Headline', type: 'textarea', rows: 2 },
+      { key: 'heroEyebrow', label: 'Small label above headline (optional)', hint: 'Leave blank to hide it.' },
+      { key: 'heroTitle', label: 'Headline', type: 'textarea', rows: 2, hint: 'Wrap words in *asterisks* to colour them in brand orange.' },
       { key: 'heroText', label: 'Intro paragraph', type: 'textarea', rows: 3 },
       { key: 'heroImage', label: 'Hero picture', type: 'image', hint: 'Works best with a cut-out (transparent background) photo of a person.' },
     ],
